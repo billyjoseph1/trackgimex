@@ -137,13 +137,19 @@ const UI = (() => {
     return Store.fmtDate(iso);
   };
 
-  /* fill any element with data-logo */
-  document.addEventListener("DOMContentLoaded", () => $$("[data-logo]").forEach((el) => (el.innerHTML = LOGO)));
+  /* developer credit shown at the bottom of every page */
+  const devCredit = () => `<div class="dev-credit">Developed by <a href="mailto:charlesgicheha2003@gmail.com">charlesgicheha2003@gmail.com</a> · <a href="tel:+254794325897">0794 325 897</a></div>`;
+
+  /* fill any element with data-logo; add the developer credit */
+  document.addEventListener("DOMContentLoaded", () => {
+    $$("[data-logo]").forEach((el) => (el.innerHTML = LOGO));
+    if (!document.querySelector(".dev-credit")) document.body.insertAdjacentHTML("beforeend", devCredit());
+  });
 
   /* full-page loading / error states */
   const loading = (text = "Loading…") => `<div class="page-state"><div class="spinner"></div><p class="muted">${esc(text)}</p></div>`;
   const failed = (msg) => `<div class="page-state"><h2>Something went wrong</h2><p class="muted">${esc(msg)}</p>
     <button class="btn btn-primary" onclick="location.reload()">Try again</button></div>`;
 
-  return { esc, $, $$, LOGO, icon, badge, toast, modal, closeModal, confirmBox, receipt, downloadCSV, timeAgo, loading, failed };
+  return { esc, $, $$, LOGO, icon, badge, toast, modal, closeModal, confirmBox, receipt, downloadCSV, timeAgo, loading, failed, devCredit };
 })();

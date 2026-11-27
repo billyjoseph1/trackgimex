@@ -349,3 +349,9 @@ table.tbl.legal-tbl { min-width: 0; margin: 12px 0; border: 1px solid var(--line
 .legal-tbl td { vertical-align: top; color: #d4d6da; }
 .site-footer a { color: var(--muted); }
 @media (max-width: 520px) { .legal-nav a:not(.btn) { display: none; } }
+
+/* ---------- developer credit (bottom of every page) ---------- */
+.dev-credit { text-align: center; font-size: .8rem; color: var(--muted); padding: 18px 16px 22px; border-top: 1px solid #111; background: var(--bg); }
+.dev-credit a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.dev-credit a:hover { color: var(--green); }
+.main > .dev-credit { border-top-color: var(--line); }

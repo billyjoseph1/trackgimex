@@ -35,6 +35,7 @@ const Shell = (() => {
             </div>
           </header>
           <div class="content" id="view"></div>
+          ${UI.devCredit()}
         </div>
       </div>`;
     UI.$("[data-logout]").onclick = async () => { await Store.logout(); location.href = "index.html"; };
